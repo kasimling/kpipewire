@@ -9,6 +9,7 @@ ecm_add_test(TEST_NAME TestEncoder
     ${CMAKE_SOURCE_DIR}/src/libvpxencoder.cpp
     ${CMAKE_SOURCE_DIR}/src/libvpxvp9encoder.cpp
     ${CMAKE_SOURCE_DIR}/src/libwebpencoder.cpp
+    ${CMAKE_SOURCE_DIR}/src/libh264v4l2encoder.cpp
 
     ${CMAKE_SOURCE_DIR}/src/pipewireproduce.cpp
     ${CMAKE_SOURCE_DIR}/src/pipewirebaseencodedstream.cpp

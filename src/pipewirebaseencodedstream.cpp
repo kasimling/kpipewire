@@ -266,6 +266,8 @@ QList<PipeWireBaseEncodedStream::Encoder> PipeWireBaseEncodedStream::suggestedEn
             if (vaapi->supportsProfile(encoder == PipeWireBaseEncodedStream::H264Main ? VAProfileH264Main : VAProfileH264ConstrainedBaseline)
                 && avcodec_find_encoder_by_name("h264_vaapi")) {
                 return false;
+            } else if (avcodec_find_encoder_by_name("h264_v4l2m2m")) {
+                return false;
             } else {
                 return !(avcodec_find_encoder_by_name("libx264") || avcodec_find_encoder_by_name("libopenh264"));
             }

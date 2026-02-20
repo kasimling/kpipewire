@@ -10,6 +10,7 @@ extern "C" {
 #include "encoder_p.h"
 #include "gifencoder_p.h"
 #include "h264vaapiencoder_p.h"
+#include "libh264v4l2encoder_p.h"
 #include "libopenh264encoder_p.h"
 #include "libvpxencoder_p.h"
 #include "libvpxvp9encoder_p.h"
@@ -63,6 +64,13 @@ private Q_SLOTS:
         QTest::addRow("openh264_baseline") << std::shared_ptr<Encoder>(new LibOpenH264Encoder(Encoder::H264Profile::Baseline, m_produce.get()))
                                            << "libopenh264"_ba;
         QTest::addRow("openh264_high") << std::shared_ptr<Encoder>(new LibOpenH264Encoder(Encoder::H264Profile::High, m_produce.get())) << "libopenh264"_ba;
+
+        QTest::addRow("h264_v4l2m2m_main") << std::shared_ptr<Encoder>(new LibH264V4L2Encoder(Encoder::H264Profile::Main, m_produce.get()))
+                                           << "h264_v4l2m2m"_ba;
+        QTest::addRow("h264_v4l2m2m_baseline") << std::shared_ptr<Encoder>(new LibH264V4L2Encoder(Encoder::H264Profile::Baseline, m_produce.get()))
+                                               << "h264_v4l2m2m"_ba;
+        QTest::addRow("h264_v4l2m2m_high") << std::shared_ptr<Encoder>(new LibH264V4L2Encoder(Encoder::H264Profile::High, m_produce.get()))
+                                           << "h264_v4l2m2m"_ba;
 
         QTest::addRow("vp8") << std::shared_ptr<Encoder>(new LibVpxEncoder(m_produce.get())) << "libvpx"_ba;
         QTest::addRow("vp9") << std::shared_ptr<Encoder>(new LibVpxVp9Encoder(m_produce.get())) << "libvpx-vp9"_ba;

@@ -147,6 +147,7 @@ add_library(KPipeWireRecord ${kpipewirerecord_SRCS}
                             libvpxencoder.cpp
                             libvpxvp9encoder.cpp
                             libwebpencoder.cpp
+                            libh264v4l2encoder.cpp
 )
 target_link_libraries(KPipeWireRecord PUBLIC KPipeWire Qt6::QmlIntegration
     PRIVATE Qt::Core Qt::Gui KF6::CoreAddons KPipeWireDmaBuf
